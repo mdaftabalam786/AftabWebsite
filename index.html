@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Portfolio Website</title>
+
+<style>
+
+/* ===== Reset ===== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+    scroll-behavior:smooth;
+}
+
+/* ===== Navbar ===== */
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 50px;
+    background:transparent;
+    transition:0.4s;
+    z-index:1000;
+}
+
+nav.scrolled{
+    background:#111;
+    box-shadow:0 4px 10px rgba(0,0,0,0.4);
+}
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+    color:white;
+}
+
+/* ===== Menu ===== */
+ul{
+    list-style:none;
+    display:flex;
+    gap:25px;
+}
+
+ul li a{
+    text-decoration:none;
+    color:white;
+    padding:8px 14px;
+    border-radius:6px;
+    transition:0.3s;
+}
+
+ul li a:hover{
+    background:#00d9ff;
+    color:black;
+}
+
+ul li a.active{
+    background:yellow;
+    color:black;
+}
+
+/* ===== Mobile Menu ===== */
+.menu-toggle{
+    display:none;
+    font-size:26px;
+    color:white;
+    cursor:pointer;
+}
+
+/* ===== Sections ===== */
+section{
+    min-height:100vh;
+    padding:120px 40px 60px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+}
+
+section h1{
+    font-size:42px;
+    margin-bottom:20px;
+}
+
+section p{
+    max-width:800px;
+    font-size:18px;
+    line-height:1.7;
+}
+
+/* Different colors */
+#home{background:#4CAF50;}
+#about{background:#2196F3;}
+#services{background:#ff9800;}
+#contact{background:#9c27b0;}
+
+/* Service boxes */
+.service-box{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-top:30px;
+}
+
+.card{
+    background:white;
+    color:black;
+    padding:20px;
+    width:250px;
+    border-radius:10px;
+}
+
+/* Contact form */
+form{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+    width:300px;
+    margin-top:20px;
+}
+
+input, textarea{
+    padding:10px;
+    border:none;
+    border-radius:6px;
+}
+
+button{
+    padding:10px;
+    background:black;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+/* ===== Responsive ===== */
+@media(max-width:768px){
+
+    ul{
+        position:absolute;
+        top:70px;
+        right:-100%;
+        flex-direction:column;
+        background:#111;
+        width:200px;
+        padding:20px;
+        transition:0.3s;
+    }
+
+    ul.show{
+        right:0;
+    }
+
+    .menu-toggle{
+        display:block;
+    }
+
+    .service-box{
+        flex-direction:column;
+        align-items:center;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ===== Navbar ===== -->
+<nav id="navbar">
+    <div class="logo">Aftab's Website</div>
+
+    <div class="menu-toggle" id="menuToggle">☰</div>
+
+    <ul id="menu">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+
+<!-- ===== HOME ===== -->
+<section id="home">
+    <h1>Welcome to My Website 👋</h1>
+    <p>
+        Hello! My name is Aftab. This is my personal portfolio website.
+        Here you can learn about me, my skills, and the services I provide.
+        This project demonstrates an interactive navigation menu using
+        HTML, CSS, and JavaScript.
+    </p>
+</section>
+
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+    <h1>About Me</h1>
+    <p>
+        I am an MCA student passionate about Web Development, Programming,
+        and Software Engineering. I enjoy creating interactive websites and
+        solving real-world problems using technology. My skills include
+        C, Java, Data Structures, Networking, and Frontend Development.
+    </p>
+</section>
+
+
+<!-- ===== SERVICES ===== -->
+<section id="services">
+    <h1>My Services</h1>
+
+    <div class="service-box">
+
+        <div class="card">
+            <h3>Web Development</h3>
+            <p>Responsive and modern websites using HTML, CSS, JS.</p>
+        </div>
+
+        <div class="card">
+            <h3>Programming</h3>
+            <p>Efficient coding solutions in C, Java, and Python.</p>
+        </div>
+
+        <div class="card">
+            <h3>Project Guidance</h3>
+            <p>Help with college assignments and final year projects.</p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+    <h1>Contact Me</h1>
+    <p>If you want to connect, feel free to message me.</p>
+
+    <form>
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea rows="4" placeholder="Your Message"></textarea>
+        <button type="submit">Send Message</button>
+    </form>
+</section>
+
+
+<!-- ===== JavaScript ===== -->
+<script>
+const navbar = document.getElementById("navbar");
+const links = document.querySelectorAll("ul li a");
+const menuToggle = document.getElementById("menuToggle");
+const menu = document.getElementById("menu");
+
+/* Scroll effect */
+window.addEventListener("scroll", ()=>{
+    if(window.scrollY > 50){
+        navbar.classList.add("scrolled");
+    }
+    else{
+        navbar.classList.remove("scrolled");
+    }
+});
+
+/* Active link */
+links.forEach(link=>{
+    link.addEventListener("click", ()=>{
+        links.forEach(l=>l.classList.remove("active"));
+        link.classList.add("active");
+        menu.classList.remove("show");
+    });
+});
+
+/* Mobile toggle */
+menuToggle.addEventListener("click", ()=>{
+    menu.classList.toggle("show");
+});
+</script>
+
+</body>
+</html>
